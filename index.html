@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>호남고등학교 뮤직뱅크 - AI 작사가</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <!-- 배경 애니메이션 -->
+    <div class="background-animation">
+        <div class="music-note note1">♪</div>
+        <div class="music-note note2">♫</div>
+        <div class="music-note note3">♪</div>
+        <div class="music-note note4">♫</div>
+        <div class="music-note note5">♪</div>
+    </div>
+
+    <div class="container">
+        <!-- 헤더 -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <h1 class="logo">
+                        <span class="logo-icon">🎵</span>
+                        호남고 AI 인공지능 작사가
+                    </h1>
+                    <p class="subtitle">AI가 창작하는 너만의 특별한 노래</p>
+                </div>
+                <div class="header-decoration">
+                    <div class="wave wave1"></div>
+                    <div class="wave wave2"></div>
+                    <div class="wave wave3"></div>
+                </div>
+            </div>
+        </header>
+
+        <!-- 메인 콘텐츠 -->
+        <main class="main-content">
+            <!-- API 키 설정 카드 -->
+            <section class="api-section">
+                <div class="card api-card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-key"></i> API 설정</h2>
+                        <div class="api-header-right">
+                            <div class="card-status" id="apiCardStatus">
+                                <i class="fas fa-circle"></i>
+                            </div>
+                            <button type="button" class="api-collapse-btn" id="apiCollapseBtn" title="API 설정 접기/펼치기">
+                                <i class="fas fa-chevron-up"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body" id="apiCardBody">
+                        <div class="input-wrapper">
+                            <label for="apiKey" class="input-label">Gemini API 키</label>
+                            <div class="input-group">
+                                <input 
+                                    type="password" 
+                                    id="apiKey" 
+                                    class="form-input"
+                                    placeholder="여기에 API 키를 입력하세요..."
+                                    autocomplete="off"
+                                >
+                                <button type="button" id="toggleApiKey" class="toggle-btn" title="API 키 표시/숨김">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="button-group">
+                            <button id="saveApiKey" class="btn btn-primary">
+                                <i class="fas fa-save"></i>
+                                저장하기
+                            </button>
+                            <button id="testApiKey" class="btn btn-secondary" style="display: none;">
+                                <i class="fas fa-check-circle"></i>
+                                연결 테스트
+                            </button>
+                        </div>
+                        <div id="apiStatus" class="status-message"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 가사 생성 카드 -->
+            <section class="lyrics-section">
+                <div class="card lyrics-card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-feather-alt"></i> 노래 작사 요청</h2>
+                        <div class="card-decoration">
+                            <span class="decoration-dot"></span>
+                            <span class="decoration-dot"></span>
+                            <span class="decoration-dot"></span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-group">
+                            <label for="songTopic" class="form-label">
+                                <i class="fas fa-lightbulb"></i>
+                                어떤 노래를 만들고 싶나요?
+                            </label>
+                            <textarea 
+                                id="songTopic" 
+                                class="form-textarea"
+                                placeholder="노래의 주제, 감정, 상황, 스토리 등을 자유롭게 표현해주세요.
+
+💡 예시:
+• 첫눈이 내리는 겨울날의 설렘과 로맨스
+• 힘든 시기를 극복하며 느끼는 성장과 희망
+• 친구들과의 소중한 추억과 우정
+• 고향을 그리워하는 마음
+• 새로운 도전을 시작하는 용기
+
+더 구체적으로 작성할수록 더 좋은 가사가 만들어집니다!"
+                                rows="8"
+                            ></textarea>
+                            <div class="character-count">
+                                <span id="charCount">0</span> / 1000
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="musicGenre" class="form-label">
+                                    <i class="fas fa-music"></i>
+                                    음악 장르
+                                </label>
+                                <select id="musicGenre" class="form-select">
+                                    <option value="">자동 선택</option>
+                                    <option value="pop">팝 (Pop)</option>
+                                    <option value="ballad">발라드 (Ballad)</option>
+                                    <option value="rock">록 (Rock)</option>
+                                    <option value="hiphop">힙합 (Hip-Hop)</option>
+                                    <option value="rnb">R&B</option>
+                                    <option value="folk">포크 (Folk)</option>
+                                    <option value="electronic">일렉트로닉</option>
+                                    <option value="indie">인디 (Indie)</option>
+                                    <option value="jazz">재즈 (Jazz)</option>
+                                    <option value="country">컨트리 (Country)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="songMood" class="form-label">
+                                    <i class="fas fa-heart"></i>
+                                    분위기
+                                </label>
+                                <select id="songMood" class="form-select">
+                                    <option value="">자동 선택</option>
+                                    <option value="happy">밝고 신나는</option>
+                                    <option value="sad">슬프고 감성적인</option>
+                                    <option value="romantic">로맨틱한</option>
+                                    <option value="energetic">에너지틱한</option>
+                                    <option value="calm">차분하고 평온한</option>
+                                    <option value="nostalgic">향수를 불러일으키는</option>
+                                    <option value="hopeful">희망적이고 긍정적인</option>
+                                    <option value="dramatic">드라마틱한</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="advanced-options">
+                            <button type="button" class="advanced-toggle" id="advancedToggle">
+                                <i class="fas fa-cog"></i>
+                                고급 설정
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                            <div class="advanced-content" id="advancedContent">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="songLength" class="form-label">노래 길이</label>
+                                        <select id="songLength" class="form-select">
+                                            <option value="normal">일반 (2-3분)</option>
+                                            <option value="short">짧게 (1-2분)</option>
+                                            <option value="long">길게 (3-4분)</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="songLanguage" class="form-label">언어</label>
+                                        <select id="songLanguage" class="form-select">
+                                            <option value="korean">한국어</option>
+                                            <option value="english">영어</option>
+                                            <option value="mixed">한영 혼합</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button id="generateLyrics" class="btn btn-generate">
+                            <span class="btn-text">
+                                <i class="fas fa-magic"></i>
+                                AI 작사 시작하기
+                            </span>
+                            <span class="btn-loading" style="display: none;">
+                                <i class="fas fa-spinner fa-spin"></i>
+                                창작 중입니다...
+                            </span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 로딩 섹션 -->
+            <section id="loadingSection" class="loading-section" style="display: none;">
+                <div class="loading-card">
+                    <div class="loading-animation">
+                        <div class="loading-circle"></div>
+                        <div class="loading-circle"></div>
+                        <div class="loading-circle"></div>
+                    </div>
+                    <h3>AI가 당신의 노래를 작사하고 있습니다</h3>
+                    <p id="loadingText">창의적인 아이디어를 생각하는 중...</p>
+                    <div class="loading-progress">
+                        <div class="progress-bar" id="progressBar"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 결과 섹션 -->
+            <section id="resultSection" class="result-section" style="display: none;">
+                <div class="card result-card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-star"></i> 완성된 작품</h2>
+                        <div class="result-actions">
+                            <button class="btn btn-small btn-secondary" id="regenerateBtn">
+                                <i class="fas fa-redo"></i>
+                                다시 생성
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="result-tabs">
+                            <button class="tab-btn active" data-tab="lyrics">
+                                <i class="fas fa-file-alt"></i>
+                                가사
+                            </button>
+                            <button class="tab-btn" data-tab="style">
+                                <i class="fas fa-palette"></i>
+                                스타일
+                            </button>
+                            <button class="tab-btn" data-tab="suno">
+                                <i class="fas fa-robot"></i>
+                                SUNO 포맷
+                            </button>
+                        </div>
+
+                        <div class="tab-content">
+                            <div class="tab-pane active" id="lyricsTab">
+                                <div class="output-header">
+                                    <h3>생성된 가사</h3>
+                                    <button class="copy-btn" data-copy="lyrics">
+                                        <i class="fas fa-copy"></i>
+                                        복사
+                                    </button>
+                                </div>
+                                <div class="output-content" id="lyricsOutput"></div>
+                            </div>
+
+                            <div class="tab-pane" id="styleTab">
+                                <div class="output-header">
+                                    <h3>음악 스타일 가이드</h3>
+                                    <button class="copy-btn" data-copy="style">
+                                        <i class="fas fa-copy"></i>
+                                        복사
+                                    </button>
+                                </div>
+                                <div class="output-content" id="styleOutput"></div>
+                            </div>
+
+                            <div class="tab-pane" id="sunoTab">
+                                <div class="output-header">
+                                    <h3>SUNO AI 완성 포맷</h3>
+                                    <button class="copy-btn primary" data-copy="suno">
+                                        <i class="fas fa-download"></i>
+                                        SUNO에 붙여넣기
+                                    </button>
+                                </div>
+                                <div class="output-content suno-format" id="sunoOutput"></div>
+                                <div class="suno-instructions">
+                                    <h4><i class="fas fa-info-circle"></i> SUNO AI 사용법</h4>
+                                    <ol>
+                                        <li>위의 텍스트를 복사하세요</li>
+                                        <li>SUNO AI 웹사이트에 접속하세요</li>
+                                        <li>복사한 내용을 붙여넣고 음악을 생성하세요</li>
+                                        <li>완성된 노래를 즐기세요!</li>
+                                    </ol>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- 푸터 -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-details">
+                    <p>Copyrightⓒ 호남고등학교. All rights reserved</p>
+                    <p>주소: (우:56202) 전북특별자치도 정읍시 정읍남로 1364-13</p>
+                    <p>전화: 교무실:063-570-7815 행정실:570-7884~1 FAX:537-7182</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- 토스트 알림 -->
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
